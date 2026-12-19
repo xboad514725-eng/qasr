@@ -424,6 +424,7 @@ main{position:relative;z-index:1}
 
 /* ------------------------- layered composites -------------------------- */
 .layers{position:absolute;inset:0;overflow:hidden;z-index:0}
+canvas.film{display:block;background:transparent}
 .film{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
   will-change:transform;
@@ -520,7 +521,7 @@ main{position:relative;z-index:1}
   <!-- 02 — THE POUR -->
   <section class="pour">
     <div class="pour__pin">
-      <video class="film" id="pourFilm" src="film.mp4" poster="img-pour-hero.jpg" muted loop playsinline autoplay preload="auto" aria-label="Molten chocolate pouring into a pool"></video>
+      <canvas class="film" id="pourFilm" width="960" height="540" aria-label="Molten chocolate pouring into a pool, scrubbed by the page scroll"></canvas>
     </div>
   </section>
 
