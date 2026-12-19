@@ -422,6 +422,34 @@ main{position:relative;z-index:1}
 }
 .wrap__top,.wrap__name,.wrap__bars,.wrap__foot{position:relative;z-index:2}
 
+/* ------------------------- layered composites -------------------------- */
+.layers{position:absolute;inset:0;overflow:hidden;z-index:0}
+.layer{
+  position:absolute;left:-8%;top:-8%;width:116%;height:116%;
+  object-fit:cover;will-change:transform;transform:translate3d(0,0,0);
+}
+.layers--hero .layer:first-child,.layers--pour .layer:first-child{filter:blur(16px) saturate(.9);opacity:.95}
+.layer--splash{
+  mix-blend-mode:screen;opacity:.58;
+  animation:splashDrift 11s ease-in-out infinite alternate;
+}
+@keyframes splashDrift{
+  from{transform:translate3d(0,-1.4%,0) scale(1.02)}
+  to{transform:translate3d(0,1.6%,0) scale(1.06)}
+}
+.layers::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 60%,rgba(8,39,29,0) 0%,rgba(8,39,29,.45) 70%,var(--g0) 100%);}
+.layers--hero::after{
+  background:linear-gradient(90deg,var(--g0) 0%,rgba(8,39,29,.94) 28%,rgba(8,39,29,.28) 56%,rgba(8,39,29,0) 76%),
+             linear-gradient(0deg,var(--g0) 0%,rgba(8,39,29,.30) 20%,rgba(8,39,29,0) 46%);
+}
+.layers--snap{left:26%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%);mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}
+.layers--snap::after{background:linear-gradient(0deg,var(--g0) 0%,rgba(8,39,29,.3) 24%,rgba(8,39,29,0) 58%)}
+@media (max-width:720px){
+  .layers--snap{left:0;-webkit-mask-image:none;mask-image:none}
+  .layers--hero::after{background:linear-gradient(0deg,var(--g0) 4%,rgba(8,39,29,.55) 40%,rgba(8,39,29,.2) 100%)}
+}
+
 </style>
 </head>
 <body>
@@ -440,8 +468,10 @@ main{position:relative;z-index:1}
   <!-- 01 — HERO -->
   <section class="hero" id="top">
     <div class="hero__pin">
-      <div class="photo photo--hero" data-photo="scale">
-        <img src="img-pour-hero.jpg" alt="Melted chocolate, lit low" />
+      <div class="layers layers--hero" data-layers>
+        <img class="layer" data-depth="0.10" src="img-pour-back.jpg" alt="" aria-hidden="true" />
+        <img class="layer" data-depth="0.30" src="img-pour-hero.jpg" alt="Molten chocolate pouring into a pool" />
+        <img class="layer layer--splash" data-depth="0.62" src="img-splash.jpg" alt="" aria-hidden="true" />
       </div>
       <div class="hero__scrim"></div>
       <div class="hero__copy">
@@ -456,11 +486,10 @@ main{position:relative;z-index:1}
   <!-- 02 — THE POUR -->
   <section class="pour">
     <div class="pour__pin">
-      <div class="photo photo--pour" data-photo="scale">
-        <img src="img-pour-macro.jpg" alt="Chocolate running down a slab" />
-      </div>
-      <div class="photo photo--pour-reveal" data-photo="reveal">
-        <img src="img-pour-hero.jpg" alt="A pour of molten chocolate" />
+      <div class="layers layers--pour" data-layers>
+        <img class="layer" data-depth="0.08" src="img-pour-back.jpg" alt="" aria-hidden="true" />
+        <img class="layer" data-depth="0.26" src="img-pour-hero.jpg" alt="A pour of molten chocolate" />
+        <img class="layer layer--splash" data-depth="0.70" src="img-splash.jpg" alt="" aria-hidden="true" />
       </div>
     </div>
   </section>
@@ -503,8 +532,8 @@ main{position:relative;z-index:1}
   <!-- 06 — THE SNAP -->
   <section class="snap">
     <div class="snap__pin">
-      <div class="photo photo--snap" data-photo="reveal">
-        <img src="img-snap.jpg" alt="Broken chocolate, dark on dark" />
+      <div class="layers layers--snap" data-layers>
+        <img class="layer" data-depth="0.10" src="img-snap.jpg" alt="A chocolate bar snapped open, pistachio and kunafa centre" />
       </div>
       <div class="snap__copy">
         <h2 class="display display--md">A delicate<br />snap.<br />A rich centre.</h2>
