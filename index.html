@@ -472,6 +472,18 @@ main{position:relative;z-index:1}
   position:relative;z-index:3;text-shadow:0 1px 12px rgba(0,0,0,.45);
 }
 
+/* Flow photographs: dust + study */
+.layers--dust .layer{object-fit:cover;object-position:center}
+.layers--dust::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 55%,rgba(8,39,29,0) 0%,rgba(8,39,29,.34) 74%,var(--g0) 100%);}
+.layers--study .layer{object-fit:cover;object-position:74% 50%}
+.layers--study::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--g0) 0%,rgba(8,39,29,.92) 34%,rgba(8,39,29,.28) 62%,rgba(8,39,29,0) 84%);}
+@media (max-width:820px){
+  .layers--study .layer{object-position:52% 64%}
+  .layers--study::after{background:linear-gradient(0deg,var(--g0) 0%,rgba(8,39,29,.82) 34%,rgba(8,39,29,.30) 62%,rgba(8,39,29,.05) 88%);}
+}
+
 </style>
 </head>
 <body>
@@ -515,7 +527,9 @@ main{position:relative;z-index:1}
   <!-- 03 — THE BAR / GOLD DUST -->
   <section class="dust">
     <div class="dust__pin">
-      <div class="stage" data-scene="dust"></div>
+      <div class="layers layers--dust" data-layers>
+        <img class="layer" data-depth="0.12" src="img-dust.jpg" alt="A nine-square dark chocolate bar on a metal tray dusted with gold" />
+      </div>
     </div>
   </section>
 
@@ -530,7 +544,9 @@ main{position:relative;z-index:1}
       <h2 class="display display--md">A study in<br />good taste.</h2>
       <p class="body">Fine chocolate. A bolder finish. Every bar is broken into pieces, made to be savoured, not rushed. Indulgent at a time.</p>
     </div>
-    <div class="stage stage--study" data-scene="study"></div>
+    <div class="layers layers--study" data-layers>
+      <img class="layer" data-depth="0.10" src="img-study.jpg" alt="A wrapped chocolate bar standing on green stone, packs fading behind" />
+    </div>
   </section>
 
   <!-- 05 — THE BARS -->
