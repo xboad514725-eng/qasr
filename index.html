@@ -424,11 +424,15 @@ main{position:relative;z-index:1}
 
 /* ------------------------- layered composites -------------------------- */
 .layers{position:absolute;inset:0;overflow:hidden;z-index:0}
+.film{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  will-change:transform;
+}
 .layer{
   position:absolute;left:-8%;top:-8%;width:116%;height:116%;
   object-fit:cover;will-change:transform;transform:translate3d(0,0,0);
 }
-.layers--hero .layer:first-child,.layers--pour .layer:first-child{filter:blur(16px) saturate(.9);opacity:.95}
+.layer--back{filter:blur(16px) saturate(.9);opacity:.95}
 .layer--splash{
   mix-blend-mode:screen;opacity:.58;
   animation:splashDrift 11s ease-in-out infinite alternate;
@@ -469,7 +473,7 @@ main{position:relative;z-index:1}
   <section class="hero" id="top">
     <div class="hero__pin">
       <div class="layers layers--hero" data-layers>
-        <img class="layer" data-depth="0.10" src="img-pour-back.jpg" alt="" aria-hidden="true" />
+        <img class="layer layer--back" data-depth="0.10" src="img-pour-back.jpg" alt="" aria-hidden="true" />
         <img class="layer" data-depth="0.30" src="img-pour-hero.jpg" alt="Molten chocolate pouring into a pool" />
         <img class="layer layer--splash" data-depth="0.62" src="img-splash.jpg" alt="" aria-hidden="true" />
       </div>
@@ -486,11 +490,7 @@ main{position:relative;z-index:1}
   <!-- 02 — THE POUR -->
   <section class="pour">
     <div class="pour__pin">
-      <div class="layers layers--pour" data-layers>
-        <img class="layer" data-depth="0.08" src="img-pour-back.jpg" alt="" aria-hidden="true" />
-        <img class="layer" data-depth="0.26" src="img-pour-hero.jpg" alt="A pour of molten chocolate" />
-        <img class="layer layer--splash" data-depth="0.70" src="img-splash.jpg" alt="" aria-hidden="true" />
-      </div>
+      <video class="film" id="pourFilm" src="film.mp4" poster="img-pour-hero.jpg" muted loop playsinline autoplay preload="auto" aria-label="Molten chocolate pouring into a pool"></video>
     </div>
   </section>
 
